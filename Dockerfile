@@ -1,6 +1,11 @@
-FROM python:3.15-trixie
+FROM debian:forky
 
-# Setup
+RUN apt update
+RUN apt upgrade -y
+RUN apt install -y python3-pip python3-venv libgdal-dev git
+ENV VIRTUAL_ENV=/venv
+RUN python3 -m venv $VIRTUAL_ENV
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 WORKDIR /app
 
