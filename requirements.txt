@@ -83,7 +83,7 @@ kombu[redis]==5.7.0
     # via celery
 libcove2==0.2.1
     # via libcoveofds
-libcoveofds @ git+https://github.com/Open-Telecoms-Data/lib-cove-ofds.git@61a319a5453e909ac3fdc14e903b466229b3cfd4
+libcoveofds @ git+https://github.com/Open-Telecoms-Data/lib-cove-ofds.git@afad0157c3786bebb7ab501b700b35a7b690bea5
     # via -r requirements.in
 libcoveweb2==0.4.0
     # via -r requirements.in
