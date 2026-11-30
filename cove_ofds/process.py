@@ -248,8 +248,10 @@ class ConvertJSONIntoGPKG(ProcessDataTask):
         with open(process_data["json_data_filename"]) as fp:
             data = json.load(fp)
 
+        schema = OFDSSchema()
+
         try:
-            converter = JSONToGPKGConverter()
+            converter = JSONToGPKGConverter(schema)
             converter.process_json(data, self.data_filename)
         except Exception as err:
             capture_exception(err)
@@ -300,8 +302,10 @@ class ConvertGPKGIntoJSON(ProcessDataTask):
 
         input_filename = self.supplied_data_files[0].upload_dir_and_filename()
 
+        schema = OFDSSchema()
+
         # Convert
-        converter = GPKGToJSONConverter()
+        converter = GPKGToJSONConverter(schema)
         converter.process_gpkg_filename(input_filename)
 
         # Save
